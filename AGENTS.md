@@ -49,6 +49,7 @@ npm test                                    # Every workspace's tests
 npm run dev -w @skilltome/web               # Local storefront at http://127.0.0.1:4321
 npm run build:catalog                       # Compile catalog.json, security-reports.json and the bundles
 npm run build -w @skilltome/web             # Astro build, then the CSP hash check
+npm run test:browser                        # Run Chromium checks after building the storefront
 npm run check:outdated                      # Compare pinned registry commits with upstream
 npm run stage:npm -w @skilltome/cli         # Stage the standalone CLI package in .cache/npm-stage/
 npm run smoke-test -- --web-url https://skilltome.xyz --mcp-url https://mcp.skilltome.xyz

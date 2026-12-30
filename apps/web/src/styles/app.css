@@ -2817,6 +2817,9 @@ body {
 }
 
 @media (min-width: 680px) {
+  .fm-apps-track {
+    display: contents;
+  }
   .fm-hero-apps-wrap {
     flex-wrap: nowrap;
   }
@@ -3221,9 +3224,6 @@ body {
 }
 
 @media (max-width: 760px) {
-  .fm-hero-apps-wrap {
-    z-index: var(--fm-z-dropdown);
-  }
   .fm-glass-filter-row {
     position: relative;
     top: auto;
@@ -3247,21 +3247,26 @@ body {
     min-width: 0;
     justify-content: flex-start;
     flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
     padding: 3px;
     border-radius: var(--fm-radius-pill);
     background: var(--fm-glass);
     border: 1px solid var(--fm-glass-edge);
   }
-  .fm-hero-apps-wrap .fm-apps,
-  .fm-type-tabs {
-    --fm-scroll-fade: linear-gradient(to right, oklch(0% 0 0) calc(100% - 18px), transparent);
+  .fm-apps-track {
+    display: flex;
+    gap: inherit;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fm-apps-track[data-scroll-right="true"],
+  .fm-type-tabs[data-scroll-right="true"] {
+    --fm-scroll-fade: linear-gradient(to right, var(--fm-ink) calc(100% - 18px), transparent);
     -webkit-mask-image: var(--fm-scroll-fade);
     mask-image: var(--fm-scroll-fade);
   }
-  .fm-hero-apps-wrap .fm-apps::-webkit-scrollbar {
+  .fm-apps-track::-webkit-scrollbar {
     display: none;
   }
   .fm-hero-apps-wrap .fm-pill-tab {

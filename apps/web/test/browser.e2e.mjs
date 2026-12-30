@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 const routes = ['/', '/kits', '/setup', '/trust', '/submit'];
 const viewports = [
   { width: 1280, height: 800 },
+  { width: 679, height: 844 },
   { width: 390, height: 844 },
   { width: 360, height: 800 },
 ];
@@ -33,9 +34,13 @@ async function checkDropdown(page, name) {
       if (!element.contains(hit)) obscured.push([item.textContent, hit?.className]);
     });
     const counts = [...element.querySelectorAll('.fm-dd-count')];
-    const wrapped = counts.filter(count =>
-      count.getClientRects().length !== 1 || count.getBoundingClientRect().height >= 24
-    );
+    const range = document.createRange();
+    const wrapped = counts.filter(count => {
+      range.selectNodeContents(count);
+      const style = getComputedStyle(count);
+      return range.getClientRects().length !== 1 || count.getBoundingClientRect().height >= 24 ||
+        style.whiteSpace !== 'nowrap' || style.flexShrink !== '0';
+    });
     return {
       left: bounds.left, right: bounds.right, width: innerWidth, visible, obscured,
       counts: counts.length, wrapped: wrapped.map(count => count.textContent),
@@ -50,6 +55,29 @@ async function checkDropdown(page, name) {
   }
   await trigger.click();
   await menu.waitFor({ state: 'hidden' });
+}
+
+async function checkScrollFades(page, width) {
+  const capsule = page.locator('.fm-hero-apps-wrap .fm-apps');
+  assert.ok(await capsule.evaluate(el => {
+    const style = getComputedStyle(el);
+    return style.maskImage === 'none' && parseFloat(style.borderRightWidth) > 0;
+  }), 'App capsule must keep its unmasked border');
+
+  for (const selector of ['.fm-apps-track', '.fm-type-tabs']) {
+    const strip = page.locator(selector);
+    await strip.waitFor({ state: 'visible' });
+    const overflow = await strip.evaluate(el => el.scrollWidth - el.clientWidth > 2);
+    assert.equal(overflow, width < 679, selector);
+    if (overflow) {
+      await page.locator(selector + '[data-scroll-right="true"]').waitFor();
+      assert.notEqual(await strip.evaluate(el => getComputedStyle(el).maskImage), 'none', selector);
+      await strip.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+      await page.locator(selector + '[data-scroll-right]').waitFor({ state: 'detached' });
+    }
+    assert.equal(await strip.getAttribute('data-scroll-right'), null, selector);
+    assert.equal(await strip.evaluate(el => getComputedStyle(el).maskImage), 'none', selector);
+  }
 }
 
 async function checkStorefront(browser, baseURL, viewport, colorScheme) {
@@ -80,7 +108,8 @@ async function checkStorefront(browser, baseURL, viewport, colorScheme) {
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('html').getAttribute('data-theme'), colorScheme, route);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route);
-      if (mobile && route === '/') {
+      if (route === '/') {
+        if (mobile) await checkScrollFades(page, viewport.width);
         for (const name of ['Sort: Curated', 'Creators: All Creators', 'Categories: All Categories', 'More apps']) {
           await checkDropdown(page, name);
         }
