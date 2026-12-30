@@ -942,10 +942,18 @@ body {
 }
 
 .fm-dd-label {
+  min-width: 0;
   flex: 1 1 auto;
 }
 
+.fm-dd-count,
+.fm-dd-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .fm-dd-count {
+  font-variant-numeric: tabular-nums;
   font-size: var(--fm-text-xs);
   color: var(--fm-ink-muted);
 }
@@ -1171,8 +1179,13 @@ body {
     min-width: 200px;
     max-width: calc(100vw - 32px);
   }
-  .fm-glass-filter-group .fm-dd:nth-child(2) .fm-dd-menu {
-    left: auto;
+  /* Anchor all filters to the row so even the middle trigger has room. */
+  .fm-glass-filter-group .fm-dd {
+    position: static;
+  }
+  .fm-glass-filter-group .fm-dd-menu {
+    left: 0;
+    min-width: 0;
     right: 0;
   }
 }
@@ -3208,8 +3221,12 @@ body {
 }
 
 @media (max-width: 760px) {
+  .fm-hero-apps-wrap {
+    z-index: var(--fm-z-dropdown);
+  }
   .fm-glass-filter-row {
-    position: static;
+    position: relative;
+    top: auto;
     padding: 8px;
     gap: var(--fm-space-2);
     margin-bottom: var(--fm-space-4);
@@ -3237,6 +3254,12 @@ body {
     border-radius: var(--fm-radius-pill);
     background: var(--fm-glass);
     border: 1px solid var(--fm-glass-edge);
+  }
+  .fm-hero-apps-wrap .fm-apps,
+  .fm-type-tabs {
+    --fm-scroll-fade: linear-gradient(to right, oklch(0% 0 0) calc(100% - 18px), transparent);
+    -webkit-mask-image: var(--fm-scroll-fade);
+    mask-image: var(--fm-scroll-fade);
   }
   .fm-hero-apps-wrap .fm-apps::-webkit-scrollbar {
     display: none;
