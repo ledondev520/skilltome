@@ -238,6 +238,39 @@ describe('@skilltome/web storefront contracts', () => {
     assert.deepEqual(missing, [], `Undefined CSS token(s) in app.css: ${missing.join(', ')}`);
   });
 
+  it('guards Cloudflare email-like text across trust and legal pages during hard loads and View Transitions', () => {
+    const pages = {
+      trust: fs.readFileSync(path.join(webRoot, 'src/pages/trust.astro'), 'utf8'),
+      privacy: fs.readFileSync(path.join(webRoot, 'src/pages/privacy.astro'), 'utf8'),
+      terms: fs.readFileSync(path.join(webRoot, 'src/pages/terms.astro'), 'utf8'),
+      links: fs.readFileSync(path.join(webRoot, 'src/pages/links.astro'), 'utf8'),
+    };
+
+    for (const [name, src] of Object.entries(pages)) {
+      assert.equal((src.match(/<!--email_off-->/g) ?? []).length, 1, `${name} must have one email_off boundary`);
+      assert.equal((src.match(/<!--\/email_off-->/g) ?? []).length, 1, `${name} must have one closing email_off boundary`);
+      const start = src.indexOf('<!--email_off-->');
+      const end = src.indexOf('<!--/email_off-->');
+      assert.ok(start >= 0 && start < end, `${name} email_off boundaries must be ordered`);
+    }
+
+    const trustStart = pages.trust.indexOf('<!--email_off-->');
+    const trustEnd = pages.trust.indexOf('<!--/email_off-->');
+    const trustGuard = pages.trust.slice(trustStart, trustEnd);
+    assert.match(trustGuard, /<SecurityScanPanel\b/, 'trust scan snippets must be inside the Cloudflare guard');
+    const securitySummary = fs.readFileSync(path.join(webRoot, 'src/data/security-summary.json'), 'utf8');
+    assert.match(securitySummary, /npx @scope\/server@1\.2\.3/, 'regression fixture must retain the package specifier that Cloudflare mangles');
+
+    for (const name of ['privacy', 'terms', 'links']) {
+      const src = pages[name];
+      const start = src.indexOf('<!--email_off-->');
+      const end = src.indexOf('<!--/email_off-->');
+      const guarded = src.slice(start, end);
+      assert.match(guarded, /LEGAL_CONTACT_EMAIL/, `${name} contact email must be inside the Cloudflare guard`);
+      assert.ok(src.indexOf('LEGAL_CONTACT_EMAIL', start) < end, `${name} contact email must be rendered inside the guard`);
+    }
+  });
+
   it('hardens /trust claims, 404 page, favicon, CSP/HSTS headers, and OAuth consent gate', () => {
     const trust = fs.readFileSync(path.join(webRoot, 'src/pages/trust.astro'), 'utf8');
     const headers = fs.readFileSync(path.join(webRoot, 'public/_headers'), 'utf8');
