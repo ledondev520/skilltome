@@ -1,0 +1,50 @@
+{
+  "id": "agent-sdk-dev",
+  "type": "plugin",
+  "source": {
+    "repo": "anthropics/claude-plugins-official",
+    "path": "plugins/agent-sdk-dev",
+    "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+    "license": "Apache-2.0"
+  },
+  "storefront": {
+    "displayName": "Agent SDK Starter",
+    "category": "engineering",
+    "tags": [
+      "agent-sdk",
+      "typescript",
+      "python",
+      "scaffolding",
+      "claude-code"
+    ],
+    "tagline": "Set up a new Claude Agent SDK project in TypeScript or Python and check it against the official docs.",
+    "plainSummary": "This plugin walks you through creating a new Claude Agent SDK app. It asks what language and kind of agent you want, installs the latest SDK, creates starter files and an env template, and then runs a verifier that checks the setup against the official documentation. It is built for Claude Code. It asks before major steps, though some install commands are no",
+    "highlights": [
+      "Guided project setup",
+      "TypeScript and Python",
+      "Built-in setup verifier",
+      "Claude Code native"
+    ],
+    "artifactSeed": "layered-glass-planes"
+  },
+  "audit": {
+    "contentHash": "9c32caad714cbbf091b09c6c4f8dcb4d4688fcf14e9dc4ab5d6f8c339e3e1400",
+    "rubricVersion": "2.0",
+    "skillspectorRisk": 35,
+    "securityVerdict": "llm-reviewed",
+    "craftScore": 70,
+    "tier": "listed",
+    "harnessCompat": {
+      "claude-code": "native",
+      "codex": "unsupported",
+      "cursor": "unsupported",
+      "opencode": "unsupported",
+      "gemini-cli": "unsupported",
+      "copilot-cli": "unsupported",
+      "chatgpt": "unsupported",
+      "antigravity": "unsupported",
+      "grok-bot": "unsupported",
+      "grok-build": "unsupported"
+    }
+  }
+}

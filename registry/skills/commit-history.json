@@ -4,7 +4,7 @@
   "source": {
     "repo": "rohitg00/agentmemory",
     "path": "plugin/skills/commit-history",
-    "commit": "dab390e6b051dff6c5139c074d92c3014b0c7f60",
+    "commit": "93d105aeee52479eb7a761b82680251071e80d10",
     "license": "Apache-2.0"
   },
   "storefront": {
@@ -28,11 +28,11 @@
     "artifactSeed": "layered-glass-planes"
   },
   "audit": {
-    "contentHash": "d8ec8c35be3fb6fa558f5b5e15d265110ce8ecbe4274e72174549dcec1f41f17",
+    "contentHash": "603ecd4934190d3a3963611be902b6479878226e2b4c4195a8c2caae713a464a",
     "rubricVersion": "2.0",
     "skillspectorRisk": 23,
     "securityVerdict": "llm-reviewed",
-    "craftScore": 79,
+    "craftScore": 77,
     "tier": "listed",
     "harnessCompat": {
       "claude-code": "native",

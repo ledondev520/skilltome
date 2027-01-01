@@ -4,7 +4,7 @@
   "source": {
     "repo": "open-era/OpenVFX",
     "path": ".agents/skills/openvfx-use",
-    "commit": "e221b5e0fa66f9ad3892e7320940be4e714edd57",
+    "commit": "3d0544f730545a37bf2725ae95e41842c6074bde",
     "license": "Zlib"
   },
   "storefront": {
@@ -30,11 +30,11 @@
     "hasSkillMd": true
   },
   "audit": {
-    "contentHash": "293ff41299faf2a3c969d0a85256ce19d5fbc6f5457356a3c8d0ae67954c076f",
+    "contentHash": "1a47f6d80149262bc3254de2d75f53a75a44136db8cbc220b7da219d62bc651f",
     "rubricVersion": "2.0",
-    "skillspectorRisk": 0,
+    "skillspectorRisk": 17,
     "securityVerdict": "llm-reviewed",
-    "craftScore": 77,
+    "craftScore": 78,
     "tier": "listed",
     "harnessCompat": {
       "claude-code": "native",

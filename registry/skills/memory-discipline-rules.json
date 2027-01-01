@@ -4,7 +4,7 @@
   "source": {
     "repo": "rohitg00/agentmemory",
     "path": "plugin/skills/memory-discipline",
-    "commit": "2170d65a5bed0bd9b81fbb3dbe622b3b8ce55558",
+    "commit": "93d105aeee52479eb7a761b82680251071e80d10",
     "license": "Apache-2.0"
   },
   "storefront": {
@@ -25,12 +25,15 @@
     ],
     "artifactSeed": "concentric-halo-disc"
   },
+  "install": {
+    "hasSkillMd": true
+  },
   "audit": {
-    "contentHash": "133e8e4833eb1b9a39185df823d93cffa0925d32b6c07e19b5b4147385f87c6d",
+    "contentHash": "9a461fe15bb1247b6b0088b356561284437341a02b88966754564f6bb02ba301",
     "rubricVersion": "2.0",
     "skillspectorRisk": 23,
     "securityVerdict": "llm-reviewed",
-    "craftScore": 79,
+    "craftScore": 74,
     "tier": "listed",
     "harnessCompat": {
       "claude-code": "native",
@@ -44,8 +47,5 @@
       "grok-bot": "unsupported",
       "grok-build": "native"
     }
-  },
-  "install": {
-    "hasSkillMd": true
   }
 }

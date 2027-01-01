@@ -4,7 +4,7 @@
   "source": {
     "repo": "rohitg00/agentmemory",
     "path": "plugin/skills/lesson",
-    "commit": "dab390e6b051dff6c5139c074d92c3014b0c7f60",
+    "commit": "93d105aeee52479eb7a761b82680251071e80d10",
     "license": "Apache-2.0"
   },
   "storefront": {
@@ -27,11 +27,11 @@
     "artifactSeed": "sculpted-wave-ribbon"
   },
   "audit": {
-    "contentHash": "151cee6570541c9d229e5807c7f504d4256e58d5865eded1ead1d8d7d8d48699",
+    "contentHash": "23cbfc3f1a49f177ef80d26b07e8143978045f4ccdf172ccf4126f159d7c0557",
     "rubricVersion": "2.0",
     "skillspectorRisk": 23,
     "securityVerdict": "llm-reviewed",
-    "craftScore": 75,
+    "craftScore": 77,
     "tier": "listed",
     "harnessCompat": {
       "claude-code": "native",

@@ -4,7 +4,7 @@
   "source": {
     "repo": "navedux/illos-skills",
     "path": "skills/illos-library",
-    "commit": "1c7ccc741b42349be94d93b3e29215015ecc3520",
+    "commit": "2b675245a13890b046ea3e7bc482a678e6e93cd3",
     "license": "MIT"
   },
   "storefront": {
@@ -25,12 +25,15 @@
     ],
     "artifactSeed": "frosted-orb-ring"
   },
+  "install": {
+    "hasSkillMd": true
+  },
   "audit": {
-    "contentHash": "1923a3c9b2c3cee896be9270daa7a0bd5989ebbfb1d48114c40c1a6b9d935adf",
+    "contentHash": "62f99b03d0a353a5e3da91bcdf83412dae62852c437efc2b85128f5314ec6997",
     "rubricVersion": "2.0",
     "skillspectorRisk": 12,
     "securityVerdict": "llm-reviewed",
-    "craftScore": 77,
+    "craftScore": 80,
     "tier": "listed",
     "harnessCompat": {
       "claude-code": "native",
@@ -44,8 +47,5 @@
       "grok-bot": "unsupported",
       "grok-build": "native"
     }
-  },
-  "install": {
-    "hasSkillMd": true
   }
 }

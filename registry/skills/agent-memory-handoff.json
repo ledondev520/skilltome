@@ -4,7 +4,7 @@
   "source": {
     "repo": "rohitg00/agentmemory",
     "path": "plugin/skills/handoff",
-    "commit": "2170d65a5bed0bd9b81fbb3dbe622b3b8ce55558",
+    "commit": "93d105aeee52479eb7a761b82680251071e80d10",
     "license": "Apache-2.0"
   },
   "storefront": {
@@ -25,27 +25,27 @@
     ],
     "artifactSeed": "faceted-crystal-cube"
   },
+  "install": {
+    "hasSkillMd": true
+  },
   "audit": {
-    "contentHash": "58d5d46ceb08eb10823a600028195a638e1084933cf07af8599d7d486b7a38f7",
+    "contentHash": "f489322f1cfb0eb3eec04e2694ec428b111a012262616b38c4fcebfa82b75676",
     "rubricVersion": "2.0",
     "skillspectorRisk": 23,
     "securityVerdict": "llm-reviewed",
-    "craftScore": 77,
+    "craftScore": 74,
     "tier": "listed",
     "harnessCompat": {
       "claude-code": "native",
-      "codex": "native",
+      "codex": "adapted",
       "cursor": "native",
-      "opencode": "native",
+      "opencode": "adapted",
       "gemini-cli": "native",
-      "copilot-cli": "native",
+      "copilot-cli": "adapted",
       "chatgpt": "adapted",
       "antigravity": "native",
       "grok-bot": "unsupported",
       "grok-build": "native"
     }
-  },
-  "install": {
-    "hasSkillMd": true
   }
 }

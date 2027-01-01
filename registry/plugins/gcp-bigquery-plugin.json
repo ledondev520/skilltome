@@ -4,7 +4,7 @@
   "source": {
     "repo": "GoogleCloudPlatform/bigquery-data-analytics-plugin",
     "path": "",
-    "commit": "a45731ec325cebbc72cd3cbeee73f46b4ffbd9fc",
+    "commit": "67b13de7f194deb8b82d651a4629f28829e65086",
     "license": "Apache-2.0"
   },
   "storefront": {
@@ -24,15 +24,18 @@
     ],
     "artifactSeed": "concentric-halo-disc"
   },
+  "install": {
+    "hasSkillMd": false
+  },
   "audit": {
     "contentHash": "2f5401e1404eef8d1b3f73e7f6fdedad40833c1151947557d81755ef4217ab1e",
     "rubricVersion": "2.0",
     "skillspectorRisk": 7,
     "securityVerdict": "llm-reviewed",
-    "craftScore": 70,
+    "craftScore": 72,
     "tier": "listed",
     "harnessCompat": {
-      "claude-code": "native",
+      "claude-code": "adapted",
       "codex": "native",
       "cursor": "native",
       "opencode": "unsupported",
@@ -43,8 +46,5 @@
       "grok-bot": "unsupported",
       "grok-build": "native"
     }
-  },
-  "install": {
-    "hasSkillMd": false
   }
 }

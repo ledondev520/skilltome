@@ -4,7 +4,7 @@
   "source": {
     "repo": "inhotel-io/govisit-toolkit",
     "path": "skills/govisit-get-category-overview",
-    "commit": "1c874cc1be51507487d40cabb0e0e719c5079c4a",
+    "commit": "972b32cb4476116c4ac57a72921c8f445ed115d8",
     "license": "MIT"
   },
   "storefront": {
@@ -25,12 +25,15 @@
     ],
     "artifactSeed": "faceted-crystal-cube"
   },
+  "install": {
+    "hasSkillMd": true
+  },
   "audit": {
-    "contentHash": "41dd1f3290565d63c869079e17235917bbb20b2e375cce18012378872f7a67b4",
+    "contentHash": "6db63b79878510c40dbf0978375ed968567f38d3532ffdbfae725510fbac5ff6",
     "rubricVersion": "2.0",
     "skillspectorRisk": 12,
     "securityVerdict": "llm-reviewed",
-    "craftScore": 82,
+    "craftScore": 77,
     "tier": "listed",
     "harnessCompat": {
       "claude-code": "native",
@@ -44,8 +47,5 @@
       "grok-bot": "unsupported",
       "grok-build": "native"
     }
-  },
-  "install": {
-    "hasSkillMd": true
   }
 }
